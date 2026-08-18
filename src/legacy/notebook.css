@@ -1,0 +1,176 @@
+/* LEGACY / NOT IMPORTED — styles for src/legacy/Notebook.jsx.
+   Moved out of src/index.css when the notebook was unwired from the app.
+   To revive: `import './legacy/notebook.css'` in src/main.jsx. */
+
+/* ---- Notebook sheet (looks like lined notebook paper; prints cleanly) ---- */
+.notebook-sheet {
+  position: relative;
+  background-color: #fbfaf3;
+  /* faint horizontal rule lines + a red left margin line */
+  background-image:
+    linear-gradient(90deg, transparent 46px, #f3b0b0 46px, #f3b0b0 48px, transparent 48px),
+    repeating-linear-gradient(#fbfaf3, #fbfaf3 27px, #e3dcf3 27px, #e3dcf3 28px);
+  color: #1f2430;
+  font-family: Georgia, 'Times New Roman', serif;
+  border-radius: 12px;
+  padding: 28px 32px 40px 64px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  line-height: 28px;
+}
+.notebook-sheet .nb-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 4px 0 2px;
+  line-height: 1.3;
+}
+.notebook-sheet .nb-by {
+  font-style: italic;
+  color: #5b5472;
+  margin-bottom: 10px;
+}
+.notebook-sheet .nb-h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 22px 0 6px;
+  color: #3b2f6b;
+  border-bottom: 1px solid #d8c9a8;
+}
+.notebook-sheet .nb-h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 12px 0 4px;
+}
+.notebook-sheet .nb-p {
+  margin: 4px 0;
+}
+.notebook-sheet .nb-block {
+  margin-bottom: 10px;
+}
+.notebook-sheet .nb-list {
+  margin: 4px 0 4px 22px;
+  list-style: disc;
+}
+.notebook-sheet .nb-ol {
+  list-style: decimal;
+}
+.notebook-sheet .nb-list li {
+  margin: 2px 0;
+}
+.notebook-sheet .nb-q {
+  font-weight: 700;
+  margin: 8px 0 2px;
+}
+.notebook-sheet .nb-a {
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+}
+.notebook-sheet .nb-foot {
+  text-align: center;
+  font-style: italic;
+  color: #8a8170;
+  margin-top: 28px;
+}
+
+/* ---- Page-turning notebook ---- */
+.nb-stage {
+  perspective: 1600px;
+}
+.nb-sheet {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  aspect-ratio: 680 / 900;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: left center;
+  animation: nb-flip 0.4s ease;
+}
+@keyframes nb-flip {
+  from {
+    opacity: 0;
+    transform: rotateY(-14deg) translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nb-content {
+  flex: 1;
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 30px;
+}
+/* Drawing canvas sits ON TOP of the page content so strokes land on it. */
+.nb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  touch-action: none;
+}
+.nb-textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1f2430;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 30px;
+}
+.nb-typed {
+  white-space: pre-wrap;
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+}
+.nb-mark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* The hidden print container is off-screen until printing. */
+.notebook-print {
+  display: none;
+}
+
+/* Print: show only the all-pages print container, on white paper. */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .notebook-print,
+  .notebook-print * {
+    visibility: visible;
+  }
+  .notebook-print {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .nb-print-page {
+    position: relative;
+    overflow: hidden;
+    box-shadow: none;
+    margin: 0 0 12px;
+    break-after: page;
+    page-break-after: always;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

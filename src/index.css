@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Theme: deep plum → violet → fuchsia. Deliberately zero blue.
+   Every accent in the app should come from these tokens.
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  --v-ink: #0a0610; /* page base, almost black plum */
+  --v-violet: #8b5cf6;
+  --v-violet-deep: #7c3aed;
+  --v-purple: #a855f7;
+  --v-fuchsia: #d946ef;
+  --v-magenta: #c026d3;
+  --v-text: #ece9f5;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  /* Layered violet aurora on plum — no blue anywhere in the stack */
+  background:
+    radial-gradient(1100px 620px at 12% -12%, rgba(139, 92, 246, 0.34), transparent 62%),
+    radial-gradient(900px 640px at 96% 4%, rgba(217, 70, 239, 0.24), transparent 58%),
+    radial-gradient(820px 640px at 46% 118%, rgba(168, 85, 247, 0.26), transparent 58%),
+    radial-gradient(600px 400px at 78% 62%, rgba(192, 38, 211, 0.14), transparent 60%),
+    var(--v-ink);
+  background-attachment: fixed;
+  color: var(--v-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(168, 85, 247, 0.4);
+  color: #fff;
+}
+
+/* Violet scrollbar so even the chrome stays on-theme */
+* {
+  scrollbar-color: rgba(168, 85, 247, 0.45) transparent;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(192, 38, 211, 0.55);
+  background-clip: content-box;
+}
+
+@layer components {
+  /* ---- Surfaces ---------------------------------------------------------- */
+  .glass {
+    @apply rounded-3xl border border-white/10 bg-white/[0.045] backdrop-blur-xl;
+    box-shadow:
+      0 28px 70px -24px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Slightly brighter card, used for the primary panel on a screen */
+  .glass-lift {
+    @apply rounded-3xl border border-violet-400/20 backdrop-blur-xl;
+    background:
+      linear-gradient(155deg, rgba(139, 92, 246, 0.13), rgba(217, 70, 239, 0.06) 55%, transparent),
+      rgba(255, 255, 255, 0.04);
+    box-shadow:
+      0 30px 80px -26px rgba(88, 28, 135, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-black/25;
+  }
+
+  /* ---- Buttons ---------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5
+           font-semibold transition-all duration-200 active:scale-[0.97]
+           disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn text-white;
+    background: linear-gradient(135deg, var(--v-violet-deep), var(--v-purple) 48%, var(--v-fuchsia));
+    box-shadow: 0 12px 34px -10px rgba(168, 85, 247, 0.75);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1) saturate(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px -10px rgba(217, 70, 239, 0.8);
+  }
+
+  .btn-ghost {
+    @apply btn border border-violet-300/20 bg-violet-400/[0.07] text-violet-100/85
+           hover:border-violet-300/40 hover:bg-violet-400/15 hover:text-white;
+  }
+
+  /* ---- Form controls ---------------------------------------------------- */
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm
+           text-white/90 outline-none transition placeholder:text-white/25;
+  }
+  .input:focus {
+    @apply border-violet-400/60;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.16);
+  }
+
+  /* Résumé drop target */
+  .dropzone {
+    @apply flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl
+           border-2 border-dashed border-violet-300/25 bg-violet-400/[0.05] px-6 py-8
+           text-center transition-all duration-200;
+  }
+  .dropzone:hover {
+    @apply border-violet-300/50 bg-violet-400/10;
+  }
+  .dropzone-active {
+    @apply border-fuchsia-400/70 bg-fuchsia-400/15;
+    transform: scale(1.01);
+  }
+
+  /* ---- Chips / pills ---------------------------------------------------- */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px]
+           font-semibold uppercase tracking-wide;
+  }
+  .chip-violet {
+    @apply chip border-violet-400/30 bg-violet-400/10 text-violet-200;
+  }
+  .chip-fuchsia {
+    @apply chip border-fuchsia-400/30 bg-fuchsia-400/10 text-fuchsia-200;
+  }
+  .chip-amber {
+    @apply chip border-amber-400/30 bg-amber-400/10 text-amber-200;
+  }
+  .chip-rose {
+    @apply chip border-rose-400/30 bg-rose-400/10 text-rose-200;
+  }
+  .chip-emerald {
+    @apply chip border-emerald-400/30 bg-emerald-400/10 text-emerald-200;
+  }
+
+  /* Gradient wordmark text */
+  .text-brand {
+    @apply bg-gradient-to-r from-violet-200 via-fuchsia-200 to-purple-300 bg-clip-text text-transparent;
+  }
+}
+
+/* ---- Progress bar (interview position) ------------------------------------ */
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--v-violet-deep), var(--v-purple) 55%, var(--v-fuchsia));
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.6);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Indeterminate bar shown while the model is working */
+.loading-bar {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+.loading-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--v-purple), var(--v-fuchsia), transparent);
+  animation: slide 1.35s ease-in-out infinite;
+}
+@keyframes slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+/* Subtle shimmer used on loading skeletons */
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(196, 132, 252, 0.16), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Soft violet halo behind hero elements */
+.halo {
+  position: relative;
+}
+.halo::before {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 68%);
+  filter: blur(18px);
+  z-index: -1;
+}
